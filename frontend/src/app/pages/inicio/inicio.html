@@ -1,0 +1,86 @@
+<section class="hero">
+  <div class="container">
+    <span class="selo">✦ Plataforma para pequenos negócios</span>
+    <h1 class="titulo-hero">
+      Negócio em dia,<br />
+      <span class="destaque">portas abertas.</span>
+    </h1>
+    <p class="hero-texto">Organize a regularização do seu estabelecimento e encontre fornecedores, clientes e parceiros em um só lugar.</p>
+    <div class="hero-acoes">
+      <a routerLink="/meus-negocios/novo" class="btn btn-escuro btn-lg">Cadastrar meu negócio <app-icone nome="seta" [tamanho]="14" /></a>
+      <a routerLink="/rede" class="btn btn-contorno btn-lg">Explorar a rede</a>
+    </div>
+  </div>
+</section>
+
+<section class="atalhos">
+  <div class="container grade-atalhos">
+    <a routerLink="/regularizacao" class="atalho">
+      <span class="atalho-icone menta"><app-icone nome="arquivo-check" [tamanho]="18" /></span>
+      <span class="atalho-texto">
+        <strong>Regularize seu negócio</strong>
+        <small>Veja documentos, etapas e pendências.</small>
+      </span>
+      <app-icone nome="seta" [tamanho]="16" />
+    </a>
+    <a routerLink="/rede" class="atalho">
+      <span class="atalho-icone branco"><app-icone nome="rede" [tamanho]="18" /></span>
+      <span class="atalho-texto">
+        <strong>Conecte-se com outros negócios</strong>
+        <small>Divulgue, encontre fornecedores e faça parcerias.</small>
+      </span>
+      <app-icone nome="seta" [tamanho]="16" />
+    </a>
+  </div>
+</section>
+
+<section class="passos" id="como-funciona">
+  <div class="container">
+    <span class="eyebrow">01 / Regularização</span>
+    <h2 class="titulo-secao">Por onde começar?</h2>
+    <p class="passos-sub">Do cadastro à próxima pendência, saiba qual passo dar.</p>
+    <ol class="grade-passos">
+      @for (passo of passos; track passo.numero) {
+        <li class="passo">
+          <span class="passo-num">{{ passo.numero }}</span>
+          <h3>{{ passo.titulo }}</h3>
+          <p>{{ passo.texto }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="rede">
+  <div class="container">
+    <div class="rede-topo">
+      <div>
+        <span class="eyebrow">02 / Rede de negócios</span>
+        <h2 class="titulo-secao">Encontre com quem crescer</h2>
+        <p class="rede-sub">Conheça negócios que podem fornecer, comprar ou colaborar com você.</p>
+      </div>
+      <a routerLink="/rede" class="btn btn-escuro">Explorar a rede <app-icone nome="seta" [tamanho]="14" /></a>
+    </div>
+
+    <div class="grade-negocios">
+      @for (negocio of negocios().slice(0, 3); track negocio.id) {
+        <a [routerLink]="['/rede', negocio.id]" class="link-cartao">
+          <app-cartao-negocio [negocio]="negocio" variante="compacto" />
+        </a>
+      }
+    </div>
+    <p class="nota">Perfis ilustrativos</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="cta-caixa">
+      <div>
+        <h2 class="titulo-secao">Dê o próximo passo com seu negócio.</h2>
+        <p>Comece pelo cadastro e descubra por onde seguir.</p>
+      </div>
+      <a routerLink="/meus-negocios/novo" class="btn btn-escuro btn-lg">Cadastrar meu negócio <app-icone nome="seta" [tamanho]="14" /></a>
+    </div>
+  </div>
+</section>

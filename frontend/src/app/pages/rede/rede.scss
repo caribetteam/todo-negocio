@@ -1,0 +1,165 @@
+.faixa {
+  background: var(--petroleo);
+  color: var(--branco);
+  padding: 40px 0 38px;
+
+  h1 {
+    color: var(--branco);
+  }
+}
+
+.faixa-conteudo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+
+  .btn {
+    margin-top: 28px;
+  }
+}
+
+.faixa-sub {
+  margin-top: 10px;
+  font-size: 1rem;
+  opacity: 0.92;
+}
+
+.pagina {
+  padding-top: 28px;
+  padding-bottom: 60px;
+}
+
+.busca {
+  display: flex;
+  gap: 12px;
+}
+
+.campo-busca,
+.campo-cidade {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--branco);
+  border: 1px solid var(--teal);
+  border-radius: var(--raio-sm);
+  padding: 0 16px;
+  min-height: 46px;
+
+  &:focus-within {
+    outline: 3px solid rgb(42 125 111 / 25%);
+  }
+
+  input,
+  select {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--texto);
+    min-width: 0;
+  }
+}
+
+.campo-busca {
+  flex: 1;
+}
+
+.campo-cidade {
+  width: 220px;
+
+  select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23143d35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+  }
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--branco);
+  color: var(--verde-escuro);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--menta-2);
+  }
+
+  &.ativo {
+    background: var(--verde-escuro);
+    color: var(--branco);
+  }
+}
+
+.resultados-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 22px;
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  span {
+    font-size: 0.8rem;
+  }
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  transition: opacity 0.15s;
+
+  &.atualizando {
+    opacity: 0.6;
+  }
+}
+
+.vazio {
+  padding: 28px;
+
+  p {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 960px) {
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .busca {
+    flex-direction: column;
+  }
+
+  .campo-cidade {
+    width: 100%;
+  }
+
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}

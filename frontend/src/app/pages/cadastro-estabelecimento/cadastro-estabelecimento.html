@@ -1,0 +1,101 @@
+<div class="container pagina">
+  <span class="eyebrow">Meus negócios / Novo estabelecimento</span>
+  <h1 class="titulo-pagina">Cadastre seu estabelecimento</h1>
+  <p class="subtitulo">Informe os dados básicos do seu negócio para começar.</p>
+
+  <div class="grade">
+    <form class="card formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <h2>Dados do estabelecimento</h2>
+      <p class="obrigatorios">* Campos obrigatórios</p>
+
+      @if (erroGeral()) {
+        <div class="alerta-erro" role="alert">{{ erroGeral() }}</div>
+      }
+
+      <div class="campo">
+        <label for="nome">Nome do negócio *</label>
+        <input id="nome" class="input" formControlName="nome" placeholder="Ex.: Mercadinho Boa Esquina" autocomplete="organization" [class.invalido]="invalido('nome')" />
+        @if (invalido('nome')) {
+          <span class="msg-erro">{{ errosServidor()['nome'] || 'Informe o nome do negócio.' }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="atividade">Atividade principal *</label>
+        <select id="atividade" class="select" formControlName="atividadeId" [class.invalido]="invalido('atividadeId')">
+          <option value="" disabled>Selecione a atividade principal</option>
+          @for (a of atividades(); track a.id) {
+            <option [value]="a.id">{{ a.nome }}</option>
+          }
+        </select>
+        @if (invalido('atividadeId')) {
+          <span class="msg-erro">Selecione a atividade principal.</span>
+        }
+      </div>
+
+      <div class="linha">
+        <div class="campo">
+          <label for="uf">Estado *</label>
+          <select id="uf" class="select" formControlName="uf" [class.invalido]="invalido('uf')">
+            <option value="" disabled>Selecione o estado</option>
+            @for (e of estados(); track e.uf) {
+              <option [value]="e.uf">{{ e.nome }}</option>
+            }
+          </select>
+          @if (invalido('uf')) {
+            <span class="msg-erro">Selecione o estado.</span>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="municipio">Município *</label>
+          <select id="municipio" class="select" formControlName="municipio" [class.invalido]="invalido('municipio')">
+            <option value="" disabled>Selecione o município</option>
+            @for (m of municipios(); track m) {
+              <option [value]="m">{{ m }}</option>
+            }
+          </select>
+          @if (invalido('municipio')) {
+            <span class="msg-erro">Selecione o município.</span>
+          }
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="cnpj">CNPJ (opcional)</label>
+        <input
+          id="cnpj"
+          class="input"
+          formControlName="cnpj"
+          placeholder="00.000.000/0000-00"
+          inputmode="numeric"
+          maxlength="18"
+          (input)="aoDigitarCnpj($event)"
+          [class.invalido]="invalido('cnpj')"
+        />
+        @if (invalido('cnpj')) {
+          <span class="msg-erro">CNPJ inválido. Confira os números ou deixe em branco.</span>
+        }
+      </div>
+
+      <p class="ajuda">Se você ainda não tem CNPJ, pode deixar esse campo em branco.</p>
+
+      <div class="acoes">
+        <a routerLink="/regularizacao" class="btn btn-contorno btn-lg">Cancelar</a>
+        <button type="submit" class="btn btn-escuro btn-lg" [disabled]="enviando()">
+          {{ enviando() ? 'Cadastrando…' : 'Cadastrar estabelecimento' }} <app-icone nome="seta" [tamanho]="14" />
+        </button>
+      </div>
+    </form>
+
+    <aside class="lateral">
+      <span class="eyebrow">Depois do cadastro</span>
+      <h2>O que acontece agora?</h2>
+      <p>Use a atividade e o município informados como ponto de partida para consultar seu checklist de regularização.</p>
+      <div class="aviso">
+        <strong>Cadastro não é licença</strong>
+        <p>As exigências dependem do tipo de negócio e das regras locais.</p>
+      </div>
+    </aside>
+  </div>
+</div>

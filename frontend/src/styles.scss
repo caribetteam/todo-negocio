@@ -1,0 +1,287 @@
+/* ===== Tokens (extraídos do layout do Figma) ===== */
+:root {
+  --verde-escuro: #143d35;
+  --verde-escuro-2: #1b4a40;
+  --teal: #2a7d6f;
+  --teal-hover: #236a5e;
+  --petroleo: #0f4b5a;
+  --menta: #d9eae4;
+  --menta-2: #e7f1ed;
+  --bege: #f4ece1;
+  --bege-2: #efe4d4;
+  --creme: #fafaf4;
+  --branco: #ffffff;
+  --azul-status: #3a78a3;
+  --texto: #143d35;
+  --texto-suave: #2f5a51;
+  --borda: #d8e3dd;
+  --erro: #b42318;
+
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-titulo: 'Inter Tight', 'Inter', system-ui, sans-serif;
+
+  --raio: 12px;
+  --raio-sm: 8px;
+  --sombra: 0 1px 2px rgb(20 61 53 / 6%);
+  --largura: 1328px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fonte);
+  color: var(--texto);
+  background: var(--creme);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--verde-escuro);
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Tipografia ===== */
+.titulo-hero {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  letter-spacing: -0.028em;
+  line-height: 1.05;
+}
+
+.titulo-pagina {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+}
+
+.titulo-secao {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  font-size: 1.05rem;
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
+
+/* ===== Botões ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--fonte);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 11px 18px;
+  border-radius: var(--raio-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgb(42 125 111 / 40%);
+    outline-offset: 2px;
+  }
+}
+
+.btn-escuro {
+  background: var(--verde-escuro);
+  color: var(--branco);
+
+  &:hover:not(:disabled) {
+    background: var(--verde-escuro-2);
+  }
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: var(--branco);
+
+  &:hover:not(:disabled) {
+    background: var(--teal-hover);
+  }
+}
+
+.btn-contorno {
+  background: var(--branco);
+  color: var(--verde-escuro);
+  border-color: var(--teal);
+
+  &:hover:not(:disabled) {
+    background: var(--menta-2);
+  }
+}
+
+.btn-menta {
+  background: var(--menta);
+  color: var(--verde-escuro);
+
+  &:hover:not(:disabled) {
+    background: #c9e0d8;
+  }
+}
+
+.btn-lg {
+  padding: 13px 20px;
+  font-size: 0.95rem;
+}
+
+/* ===== Cartões ===== */
+.card {
+  background: var(--creme);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--menta);
+  color: var(--verde-escuro);
+}
+
+/* ===== Formulários ===== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .ajuda {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+  }
+
+  .msg-erro {
+    font-size: 0.8rem;
+    color: var(--erro);
+  }
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--texto);
+  background: var(--branco);
+  border: 1px solid var(--teal);
+  border-radius: var(--raio-sm);
+  padding: 13px 14px;
+
+  &::placeholder {
+    color: var(--texto-suave);
+  }
+
+  &:focus {
+    outline: 3px solid rgb(42 125 111 / 25%);
+    outline-offset: 0;
+  }
+
+  &.invalido {
+    border-color: var(--erro);
+  }
+}
+
+.select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23143d35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.alerta-erro {
+  background: #fdecea;
+  color: var(--erro);
+  border-radius: var(--raio-sm);
+  padding: 12px 14px;
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

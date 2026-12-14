@@ -1,0 +1,120 @@
+<div class="container pagina">
+  <div class="topo">
+    <div>
+      <span class="eyebrow">Meus negócios / Regularização</span>
+      <h1 class="titulo-pagina">Regularização do negócio</h1>
+      <p class="subtitulo">Acompanhe as etapas, entenda as pendências e organize seus documentos.</p>
+    </div>
+    <a routerLink="/meus-negocios/novo" class="btn btn-escuro">+ Cadastrar estabelecimento</a>
+  </div>
+
+  @if (erro()) {
+    <div class="alerta-erro" role="alert">{{ erro() }}</div>
+  }
+
+  @if (carregando()) {
+    <p class="carregando">Carregando…</p>
+  } @else if (atual(); as e) {
+    <section class="faixa" aria-label="Estabelecimento selecionado">
+      <div class="faixa-info">
+        <span class="eyebrow">{{ e.exemplo ? 'Estabelecimento de exemplo' : 'Seu estabelecimento' }}</span>
+        <div class="seletor">
+          <button
+            type="button"
+            class="seletor-botao"
+            [attr.aria-expanded]="menuAberto()"
+            aria-haspopup="listbox"
+            (click)="menuAberto.set(!menuAberto())"
+          >
+            {{ e.nome }} <span class="triangulo" aria-hidden="true">▾</span>
+          </button>
+          @if (menuAberto()) {
+            <ul class="seletor-menu" role="listbox">
+              @for (item of lista(); track item.id) {
+                <li>
+                  <button type="button" role="option" [attr.aria-selected]="item.id === e.id" [class.ativo]="item.id === e.id" (click)="escolher(item.id)">
+                    <strong>{{ item.nome }}</strong>
+                    <small>{{ item.atividade }} · {{ item.municipio }}, {{ item.uf }}</small>
+                  </button>
+                </li>
+              }
+              <li class="seletor-novo"><a routerLink="/meus-negocios/novo">+ Cadastrar estabelecimento</a></li>
+            </ul>
+          }
+        </div>
+        <p class="faixa-sub">{{ e.atividade }} · {{ e.municipio }}, {{ e.uf }}</p>
+      </div>
+
+      <div class="progresso">
+        <div class="progresso-linha">
+          <span>Progresso do checklist</span>
+          <span>{{ e.progresso.concluidas }} de {{ e.progresso.total }} etapas</span>
+        </div>
+        <div class="barra" role="progressbar" [attr.aria-valuenow]="percentual()" aria-valuemin="0" aria-valuemax="100">
+          <div class="barra-preenchida" [style.width.%]="percentual()"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grade">
+      <section class="card checklist">
+        <h2>Seu checklist</h2>
+        <p class="checklist-sub">{{ e.exemplo ? 'Exemplo de etapas para organizar a regularização.' : 'Etapas para organizar a regularização.' }}</p>
+
+        <ul class="etapas">
+          @for (etapa of e.etapas; track etapa.id) {
+            <li>
+              <button type="button" class="etapa" [class.selecionada]="etapa.id === etapaSelecionada()?.id" (click)="selecionarEtapa(etapa)">
+                <span class="etapa-icone" [class]="etapa.status">
+                  <app-icone [nome]="iconeStatus[etapa.status]" [tamanho]="18" />
+                </span>
+                <span class="etapa-texto">
+                  <strong>{{ etapa.titulo }}</strong>
+                  <small>{{ etapa.descricao }}</small>
+                </span>
+                <span class="status" [class]="etapa.status">{{ rotuloStatus[etapa.status] }}</span>
+                <app-icone nome="seta" [tamanho]="16" />
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+
+      @if (etapaSelecionada(); as etapa) {
+        <aside class="card painel" aria-live="polite">
+          <span class="eyebrow">{{ ehProximoPasso() ? 'Próximo passo' : 'Etapa selecionada' }}</span>
+          <h2>{{ etapa.titulo }}</h2>
+          <p class="painel-texto">{{ etapa.orientacao }}</p>
+
+          <button type="button" class="btn btn-teal btn-lg" [attr.aria-expanded]="orientacaoAberta()" (click)="orientacaoAberta.set(!orientacaoAberta())">
+            {{ orientacaoAberta() ? 'Fechar orientação' : 'Ver orientação' }} <app-icone nome="seta" [tamanho]="14" />
+          </button>
+
+          @if (orientacaoAberta()) {
+            <div class="atualizar">
+              <p><strong>Como está esta etapa?</strong></p>
+              <div class="opcoes">
+                @for (s of opcoesStatus; track s) {
+                  <button type="button" class="opcao" [class.ativa]="etapa.status === s" [disabled]="salvando()" (click)="mudarStatus(s)">
+                    {{ rotuloStatus[s] }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <div class="aviso">
+            <strong>Requisitos podem variar</strong>
+            <p>Confirme as exigências com a prefeitura e os órgãos responsáveis pelo seu município.</p>
+          </div>
+        </aside>
+      }
+    </div>
+  } @else if (!erro()) {
+    <div class="card vazio">
+      <h2>Nenhum estabelecimento cadastrado</h2>
+      <p>Cadastre seu estabelecimento para ver o checklist de regularização.</p>
+      <a routerLink="/meus-negocios/novo" class="btn btn-escuro">Cadastrar estabelecimento</a>
+    </div>
+  }
+</div>

@@ -1,0 +1,94 @@
+.pagina {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 338px;
+  gap: 22px;
+  margin-top: 26px;
+  align-items: start;
+}
+
+.formulario {
+  padding: 30px 30px 26px;
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+
+.obrigatorios {
+  font-size: 0.75rem;
+  margin: 6px 0 22px;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ajuda {
+  font-size: 0.75rem;
+  margin-top: -6px;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.lateral {
+  background: var(--petroleo);
+  color: var(--branco);
+  border-radius: 16px;
+  padding: 26px 24px;
+
+  h2 {
+    color: var(--branco);
+    font-size: 1.3rem;
+    margin-top: 8px;
+  }
+
+  > p {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.95;
+  }
+}
+
+.aviso {
+  margin-top: 16px;
+  background: var(--verde-escuro);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 0.8rem;
+
+  p {
+    margin-top: 6px;
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 900px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .formulario {
+    padding: 24px 18px;
+  }
+
+  .linha {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

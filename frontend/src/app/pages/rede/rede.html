@@ -1,0 +1,65 @@
+<section class="faixa">
+  <div class="container faixa-conteudo">
+    <div>
+      <span class="eyebrow">Área do empreendedor / Conexões</span>
+      <h1 class="titulo-pagina">Rede de negócios</h1>
+      <p class="faixa-sub">Encontre fornecedores, divulgue o que você faz e abra conversas para comprar, vender ou colaborar.</p>
+    </div>
+    <a routerLink="/rede/divulgar" class="btn btn-menta btn-lg">+ Divulgar meu negócio</a>
+  </div>
+</section>
+
+<div class="container pagina">
+  <form class="busca" role="search" (ngSubmit)="pesquisar()">
+    <label class="campo-busca">
+      <app-icone nome="busca" [tamanho]="18" />
+      <span class="sr-only">Buscar</span>
+      <input type="search" name="busca" [(ngModel)]="busca" placeholder="Busque por negócio, produto ou serviço" />
+    </label>
+    <label class="campo-cidade">
+      <app-icone nome="pin" [tamanho]="18" />
+      <span class="sr-only">Cidade</span>
+      <select name="cidade" [(ngModel)]="cidade" (ngModelChange)="pesquisar()">
+        <option value="">Todas as cidades</option>
+        @for (c of cidades(); track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </label>
+    <button type="submit" class="btn btn-teal btn-lg">Buscar</button>
+  </form>
+
+  <div class="chips" role="group" aria-label="Categorias">
+    @for (c of categorias(); track c) {
+      <button type="button" class="chip" [class.ativo]="categoria() === c" [attr.aria-pressed]="categoria() === c" (click)="escolherCategoria(c)">
+        {{ c }}
+      </button>
+    }
+  </div>
+
+  <div class="resultados-topo">
+    <h2>Negócios para conhecer</h2>
+    <span>{{ negocios().length }} {{ negocios().length === 1 ? 'resultado ilustrativo' : 'resultados ilustrativos' }}</span>
+  </div>
+
+  @if (erro()) {
+    <div class="alerta-erro" role="alert">{{ erro() }}</div>
+  }
+
+  @if (carregando() && !negocios().length) {
+    <p>Carregando…</p>
+  } @else if (!negocios().length && !erro()) {
+    <div class="card vazio">
+      <strong>Nenhum negócio encontrado.</strong>
+      <p>Tente outra busca, categoria ou cidade.</p>
+    </div>
+  } @else {
+    <div class="grade" [class.atualizando]="carregando()">
+      @for (n of negocios(); track n.id) {
+        <app-cartao-negocio [negocio]="n" variante="completo" (contatar)="contatando.set($event)" />
+      }
+    </div>
+  }
+</div>
+
+<app-dialogo-contato [negocio]="contatando()" (fechou)="contatando.set(null)" />

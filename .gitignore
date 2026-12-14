@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+backend/storage/
+*.log
+.env
+
+# Arquivo de design (13,5 MB) fora do repositório
+*.pdf
