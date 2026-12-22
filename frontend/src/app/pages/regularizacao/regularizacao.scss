@@ -21,7 +21,7 @@
 }
 
 .faixa {
-  background: var(--petroleo);
+  background: var(--teal);
   color: var(--branco);
   border-radius: 16px;
   padding: 26px 28px;
@@ -127,7 +127,7 @@
 
 .barra {
   height: 7px;
-  background: var(--teal);
+  background: var(--verde-escuro);
   border-radius: 99px;
   overflow: hidden;
 }
@@ -207,7 +207,7 @@
   }
 
   &.em-andamento {
-    background: var(--azul-status);
+    background: var(--teal);
     color: var(--branco);
   }
 }
@@ -240,7 +240,7 @@
   }
 
   &.em-andamento {
-    background: var(--azul-status);
+    background: var(--teal);
     color: var(--branco);
   }
 }
